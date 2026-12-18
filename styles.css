@@ -153,3 +153,11 @@ body.in-dive{background:#020a15}.in-dive #app{max-width:520px}.in-dive #app>head
 /* soften launch and landing deformation without changing accelerated travel */
 .result-scene[class*="score-hops-"] .dive-frogfish{transform-origin:50% 82%;filter:saturate(1.05) contrast(1.03);transition:filter .25s ease}
 @media(max-height:700px){#game .game-perch{top:420px}#game .dive-frogfish{top:336px}.dive-scene .prompt-card{min-height:190px}}
+/* v17 distinct Frogfish silhouette: native 132×96 frames */
+.frogfish-player,.dive-frogfish,.result-scene .dive-frogfish,.fx-fish{width:132px;height:96px;background-size:528px 96px}
+@keyframes frogPixelSwim4{0%,24%{background-position:0 0}25%,49%{background-position:-132px 0}50%,74%{background-position:-264px 0}75%,100%{background-position:-396px 0}}
+@keyframes gameFishFrames4{0%,24%{background-position:0 0}25%,49%{background-position:-132px 0}50%,74%{background-position:-264px 0}75%,100%{background-position:-396px 0}}
+@keyframes fxSwim4{0%,24%{background-position:0 0}25%,49%{background-position:-132px 0}50%,74%{background-position:-264px 0}75%,100%{background-position:-396px 0}}
+#game .dive-frogfish{top:378px}
+@keyframes perchedFrames{0%,27%{background-position:0 0}28%,40%{background-position:-132px 0}41%,68%{background-position:0 0}69%,82%{background-position:-396px 0}83%,100%{background-position:0 0}}
+@media(max-height:700px){#game .dive-frogfish{top:332px}}
