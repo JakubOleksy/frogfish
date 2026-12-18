@@ -23,3 +23,6 @@ for(const bad of ['laser banana','smartphone','blue thought'])if(R.promptPlausib
 const failSafePrompt='Name something engineered to fail safely.';
 for(const [answer,canonical] of [['ski binding','ski binding'],['ski bindings','ski binding'],['skibinding','ski binding'],['fuse','fuse'],['crumple zone','crumple zone'],['rupture disc','rupture disc']]){const fit=R.promptPlausibility(answer,failSafePrompt);if(!fit.accepted||fit.canonical!==canonical||fit.confidence<.8)throw Error(`fail-safe relation failed: ${answer}`)}
 for(const bad of ['ski pole','helmet','banana','brick'])if(R.promptPlausibility(bad,failSafePrompt).accepted)throw Error(`invalid fail-safe answer accepted: ${bad}`);
+const polysemyPrompt='Name a word that can mean two unrelated things.';
+for(const word of ['bow','bank','seal','spring']){const fit=R.promptPlausibility(word,polysemyPrompt);if(!fit.accepted||fit.confidence<.8)throw Error(`polysemy relation failed: ${word}`)}
+for(const bad of ['cuttlefish','banana boat','qzxv'])if(R.promptPlausibility(bad,polysemyPrompt).accepted)throw Error(`invalid polysemy answer accepted: ${bad}`);

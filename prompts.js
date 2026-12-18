@@ -161,7 +161,7 @@ const PROCEDURAL_CONCEPTS={
   {idea:'a movie where weather drives the plot',answers:['Twister','The Day After Tomorrow','Frozen','The Perfect Storm','Sharknado']}
  ],
  language:[
-  {idea:'a word that can mean two unrelated things',answers:['Bat','Bank','Bark','Crane','Date','Spring']},
+  {idea:'a word that can mean two unrelated things',answers:['Bat','Bank','Bark','Bow','Crane','Date','Seal','Spring']},
   {idea:'a word people commonly pronounce in different ways',answers:['Either','Caramel','Data','Route','Tomato','Schedule']},
   {idea:'something called by different names in different regions',answers:['Soda','Submarine sandwich','Sneakers','Shopping cart','Firefly','Roundabout']},
   {idea:'a word borrowed into English from another language',answers:['Karaoke','Ballet','Safari','Kindergarten','Algebra','Robot']}
