@@ -103,7 +103,7 @@ const PROCEDURAL_CONCEPTS={
  everyday:[
   {idea:'something that becomes shorter through normal use',answers:['Pencil','Candle','Soap','Chalk','Crayon','Eraser']},
   {idea:'something that has teeth but cannot eat',answers:['Comb','Saw','Gear','Zipper','Rake','Key']},
-  {idea:'something people keep even after it stops working',answers:['Watch','Phone','Clock','Camera','Toy','Radio']},
+  {idea:'something that can still store information after its battery dies',answers:['Phone','Laptop','Camera','USB drive','E-reader','Digital watch']},
   {idea:'something that can be opened without using your hands',answers:['Automatic door','Umbrella','Parachute','Flower','Drawbridge']}
  ],
  technology:[
@@ -126,18 +126,18 @@ const PROCEDURAL_CONCEPTS={
  ],
  geography:[
   {idea:'a place where two bodies of water meet',answers:['Confluence','Estuary','Strait','Delta','Sound','Channel']},
-  {idea:'a place people regularly visit because of its elevation',answers:['Mountain','Observation deck','Ski resort','Hill','Tower','Plateau']},
+  {idea:'an inhabited place located more than 3,000 meters above sea level',answers:['La Paz','El Alto','Lhasa','Quito','Cusco','Potosi']},
   {idea:'something that can mark a political boundary',answers:['River','Fence','Wall','Mountain range','Monument','Survey marker']},
   {idea:'a place whose common name includes a direction',answers:['South Africa','North Korea','West Virginia','East Timor','South Island']}
  ],
  history:[
-  {idea:'a famous battle',answers:['Battle of Waterloo','Battle of Hastings','Battle of Gettysburg','Battle of Thermopylae','Battle of Stalingrad','Battle of Agincourt']},
+  {idea:'a battle fought before the year 1900',answers:['Battle of Waterloo','Battle of Hastings','Battle of Gettysburg','Battle of Thermopylae','Battle of Agincourt','Battle of Trafalgar']},
   {idea:'something once used as currency',answers:['Salt','Cowrie shell','Tea brick','Cocoa bean','Beaver pelt','Rai stone']},
   {idea:'a job that existed more than a thousand years ago',answers:['Blacksmith','Farmer','Scribe','Soldier','Merchant','Potter']},
   {idea:'something built to keep attackers out',answers:['Castle','Wall','Moat','Fort','Palisade','Bunker']}
  ],
  sports:[
-  {idea:'a sport in which moving backward can be useful',answers:['Rowing','Fencing','Boxing','Basketball','Hockey','Tug of war']},
+  {idea:'a sport where competitors normally face away from the direction they travel',answers:['Rowing','Backstroke','Skeleton','Luge','Coxed rowing','Backward running']},
   {idea:'something that can end a sporting event early',answers:['Knockout','Mercy rule','Disqualification','Rain','Injury','Forfeit']},
   {idea:'a sport where competitors leave the ground',answers:['Ski jumping','Gymnastics','Pole vault','Diving','Trampolining','Figure skating']},
   {idea:'something a referee or official might carry',answers:['Whistle','Flag','Stopwatch','Card','Coin','Measuring tape']}
@@ -175,15 +175,15 @@ const PROCEDURAL_CONCEPTS={
 };
 const EXTRA_PROCEDURAL_CONCEPTS={
  everyday:[
-  {idea:'something useful only after it breaks',answers:['Glow stick','Egg','Emergency glass','Piggy bank','Seal','Pinata']},
-  {idea:'something people check even when they know nothing changed',answers:['Phone','Clock','Mailbox','Fridge','Weather app','Mirror']}
+  {idea:'something whose normal use requires breaking it',answers:['Glow stick','Egg','Emergency glass','Ampoule','Seal','Pinata']},
+  {idea:'something that displays information updated automatically',answers:['Clock','Weather station','Scoreboard','Thermometer','Stock ticker','Flight board']}
  ],
  technology:[
   {idea:'technology that can recognize you',answers:['Face ID','Fingerprint scanner','Voice assistant','Security camera','Smart lock']},
-  {idea:'a machine that works better in the dark',answers:['Night-vision camera','Telescope','Projector','Infrared sensor','Photocopier']}
+  {idea:'a machine specifically designed for use in darkness',answers:['Night-vision camera','Night-vision goggles','Infrared camera','Darkroom enlarger','Astronomical telescope']}
  ],
  nature:[
-  {idea:'an animal that looks invented',answers:['Platypus','Aye-aye','Leafy seadragon','Saiga','Blobfish','Shoebill']},
+  {idea:'an animal with a body part that resembles a plant',answers:['Leafy seadragon','Leaf insect','Orchid mantis','Walking stick','Leaf-tailed gecko','Flower crab spider']},
   {idea:'a living thing that can clone itself',answers:['Bacteria','Hydra','Aspen','Starfish','Aphid','Planarian']}
  ],
  science:[
@@ -192,10 +192,10 @@ const EXTRA_PROCEDURAL_CONCEPTS={
  ],
  geography:[
   {idea:'a place where the sun does not set for part of the year',answers:['Norway','Alaska','Iceland','Svalbard','Antarctica','Finland']},
-  {idea:'a country whose shape resembles an object',answers:['Italy','Chile','Japan','Croatia','Cuba','Vietnam']}
+  {idea:'a country crossed by the Equator',answers:['Ecuador','Colombia','Brazil','Kenya','Uganda','Indonesia']}
  ],
  history:[
-  {idea:'an invention older than most people guess',answers:['Battery','Vending machine','Flamethrower','Alarm clock','Concrete','Central heating']},
+  {idea:'an invention first demonstrated before the year 1900',answers:['Battery','Vending machine','Telephone','Phonograph','Electric light','Motion-picture camera']},
   {idea:'something ancient people did for entertainment',answers:['Theater','Board games','Chariot racing','Wrestling','Storytelling','Dice']}
  ],
  sports:[
@@ -203,7 +203,7 @@ const EXTRA_PROCEDURAL_CONCEPTS={
   {idea:'sports equipment that is intentionally damaged during play',answers:['Boxing glove','Hockey stick','Baseball','Tennis ball','Racing tire']}
  ],
  food:[
-  {idea:'a food that is supposed to look burnt',answers:['Creme brulee','Charred corn','Blackened fish','Burnt ends','Toast','Basque cheesecake']},
+  {idea:'a food prepared by intentionally charring its surface',answers:['Creme brulee','Charred corn','Blackened fish','Burnt ends','Toast','Basque cheesecake']},
   {idea:'a food people eat before it is fully grown',answers:['Baby corn','Bean sprout','Microgreens','Veal','Green papaya','Edamame']}
  ],
  culture:[
@@ -211,8 +211,8 @@ const EXTRA_PROCEDURAL_CONCEPTS={
   {idea:'an object that can symbolize both celebration and danger',answers:['Firework','Flame','Bell','Flag','Mask','Drum']}
  ],
  entertainment:[
-  {idea:'a fictional object more famous than its owner',answers:['Lightsaber','DeLorean','One Ring','Batmobile','Excalibur','Mjolnir']},
-  {idea:'a villain with a reasonable point',answers:['Magneto','Thanos','Killmonger','Poison Ivy','Ozymandias','Mr Freeze']}
+  {idea:'a fictional object with its own proper name',answers:['Excalibur','Mjolnir','Sting','KITT','TARDIS','The One Ring']},
+  {idea:'a fictional villain whose stated goal includes protecting a group or environment',answers:['Magneto','Poison Ivy','Killmonger','Thanos','Ozymandias','Ra’s al Ghul']}
  ],
  language:[
   {idea:'a word that sounds like what it describes',answers:['Buzz','Hiss','Pop','Sizzle','Crunch','Murmur']},
@@ -220,14 +220,10 @@ const EXTRA_PROCEDURAL_CONCEPTS={
  ],
  arts:[
   {idea:'art that requires the audience to move',answers:['Installation','Sculpture garden','Maze','Interactive art','Architecture','Street art']},
-  {idea:'a material used for art that was never designed for art',answers:['Trash','Food','Light','Smoke','Concrete','Code']}
+  {idea:'an industrial material also used to create art',answers:['Concrete','Steel','Neon tubing','Resin','Wire','Sheet metal']}
  ]
 };
 for(const category of Object.keys(EXTRA_PROCEDURAL_CONCEPTS))PROCEDURAL_CONCEPTS[category].push(...EXTRA_PROCEDURAL_CONCEPTS[category]);
 function conceptQuestion(idea){return`Name ${idea}.`}
-const PROCEDURAL_FRAMES=[
- idea=>conceptQuestion(idea),
- idea=>`Think of ${idea}.`,
- idea=>`Dig deep: name ${idea}.`
-];
+const PROCEDURAL_FRAMES=[idea=>conceptQuestion(idea)];
 function proceduralPrompt(category,rng=Math.random){const list=PROCEDURAL_CONCEPTS[category],concept=list[Math.floor(rng()*list.length)],frame=PROCEDURAL_FRAMES[Math.floor(rng()*PROCEDURAL_FRAMES.length)];return{text:frame(concept.idea).replace(/\s+/g,' '),answers:[...concept.answers],concept:concept.idea};}
