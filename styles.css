@@ -72,3 +72,8 @@ body.in-dive{background:#020a15}.in-dive #app{max-width:520px}.in-dive #app>head
 .result-content .rating.automatic{display:block;margin:12px 18px}.result-content .rating.automatic button{width:100%;padding:15px}.result-content .rating.automatic b{font-size:13px;letter-spacing:1.5px}.result-content .rating.automatic span{display:block;font-size:8px;margin-top:4px}.dive-scene>.category{color:#7ea0ad;border-color:#264c5d;font-size:8px}
 .result-scene .dive-frogfish{left:8px;top:48%;scale:.82;opacity:.72}.result-content #ratePrompt{letter-spacing:2px;color:#72919f}
 .result-scene .dive-frogfish{left:auto;right:18px;top:66%;scale:.9;opacity:.82}
+/* v7 literal reference blend: native 88×68 frames, no interpolation */
+.frogfish-player,.dive-frogfish,.result-scene .dive-frogfish,.fx-fish{width:88px;height:68px;background-size:352px 68px;image-rendering:pixelated;image-rendering:crisp-edges}
+@keyframes frogPixelSwim4{0%,24%{background-position:0 0}25%,49%{background-position:-88px 0}50%,74%{background-position:-176px 0}75%,100%{background-position:-264px 0}}
+@keyframes gameFishFrames4{0%,24%{background-position:0 0}25%,49%{background-position:-88px 0}50%,74%{background-position:-176px 0}75%,100%{background-position:-264px 0}}
+@keyframes fxSwim4{0%,24%{background-position:0 0}25%,49%{background-position:-88px 0}50%,74%{background-position:-176px 0}75%,100%{background-position:-264px 0}}
