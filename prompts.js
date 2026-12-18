@@ -51,7 +51,7 @@ const TOKENS = {
 };
 function fillPrompt(template, rng=Math.random){return template.replace(/\{(\w+)\}/g,(_,k)=>{const a=TOKENS[k]||[k];return a[Math.floor(rng()*a.length)]});}
 
-// Broad Frogfish prompts: open enough for many valid answers, tagged by training topic.
+// Broad Cuttlefish prompts: open enough for many valid answers, tagged by training topic.
 const BROAD_PROMPTS={
  geography:[
   'Name something associated with a border.','Name a place where two kinds of water meet.','Name something people use to navigate.','Name a place that can be above the clouds.','Name something found on both a map and in real life.','Name a place people leave because of weather.','Name something that can divide two countries.','Name a place whose name includes a direction.'

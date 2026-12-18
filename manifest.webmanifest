@@ -1,7 +1,7 @@
 {
-  "name": "Frogfish \u2014 Adaptive Trivia Practice",
-  "short_name": "Frogfish",
-  "description": "Frogfish \u2014 adaptive Krillion trainer for unlimited personalized practice.",
+  "name": "Cuttlefish \u2014 Adaptive Trivia Practice",
+  "short_name": "Cuttlefish",
+  "description": "Cuttlefish \u2014 adaptive Krillion trainer for unlimited personalized practice.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#03101e",
