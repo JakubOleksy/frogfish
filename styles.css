@@ -77,3 +77,8 @@ body.in-dive{background:#020a15}.in-dive #app{max-width:520px}.in-dive #app>head
 @keyframes frogPixelSwim4{0%,24%{background-position:0 0}25%,49%{background-position:-88px 0}50%,74%{background-position:-176px 0}75%,100%{background-position:-264px 0}}
 @keyframes gameFishFrames4{0%,24%{background-position:0 0}25%,49%{background-position:-88px 0}50%,74%{background-position:-176px 0}75%,100%{background-position:-264px 0}}
 @keyframes fxSwim4{0%,24%{background-position:0 0}25%,49%{background-position:-88px 0}50%,74%{background-position:-176px 0}75%,100%{background-position:-264px 0}}
+/* v8 rounded orange reference sprite: native 108×80 frames */
+.frogfish-player,.dive-frogfish,.result-scene .dive-frogfish,.fx-fish{width:108px;height:80px;background-size:432px 80px;image-rendering:pixelated;image-rendering:crisp-edges}
+@keyframes frogPixelSwim4{0%,24%{background-position:0 0}25%,49%{background-position:-108px 0}50%,74%{background-position:-216px 0}75%,100%{background-position:-324px 0}}
+@keyframes gameFishFrames4{0%,24%{background-position:0 0}25%,49%{background-position:-108px 0}50%,74%{background-position:-216px 0}75%,100%{background-position:-324px 0}}
+@keyframes fxSwim4{0%,24%{background-position:0 0}25%,49%{background-position:-108px 0}50%,74%{background-position:-216px 0}75%,100%{background-position:-324px 0}}
