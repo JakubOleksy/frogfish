@@ -3,7 +3,7 @@ const PROMPT_BANK = {
     'Name a country that borders {country}.','Name a capital city in {region}.','Name a country with {feature}.','Name a major river in {region}.','Name an island belonging to {country}.','Name a mountain range in {region}.','Name a city located on a major river.','Name a landlocked country in {region}.','Name a country whose flag contains {color}.','Name a body of water bordering {country}.','Name a country with territory in more than one continent.','Name a national park outside the United States.'
   ],
   history: [
-    'Name a leader involved in {era}.','Name an empire that controlled part of {region}.','Name a battle from {era}.','Name an invention developed before {year}.','Name a country that gained independence in the 20th century.','Name a historical treaty.','Name an ancient civilization from {region}.','Name an explorer who traveled by sea.','Name a revolution other than the American Revolution.','Name a city that was once an imperial capital.','Name a historical figure known for reform.','Name a dynasty from Asia.'
+    'Name a famous leader.','Name a famous empire.','Name a famous battle.','Name an important invention.','Name a country that gained independence in the 20th century.','Name a historical treaty.','Name an ancient civilization from {region}.','Name an explorer who traveled by sea.','Name a revolution other than the American Revolution.','Name a city that was once an imperial capital.','Name a historical figure known for reform.','Name a dynasty from Asia.'
   ],
   science: [
     'Name an element used in {use}.','Name an animal in the class {class}.','Name a unit used to measure {measure}.','Name a scientist associated with {field}.','Name a moon in our solar system.','Name a disease caused by a virus.','Name a renewable energy source.','Name a bone outside the skull.','Name a chemical compound found at home.','Name a type of cloud.','Name an organ that belongs to the {system} system.','Name a branch of biology.'
@@ -57,7 +57,7 @@ const BROAD_PROMPTS={
   'Name something associated with a border.','Name a place where two kinds of water meet.','Name something people use to navigate.','Name a place that can be above the clouds.','Name something found on both a map and in real life.','Name a place people leave because of weather.','Name something that can divide two countries.','Name a place whose name includes a direction.'
  ],
  history:[
-  'Name something humans built to keep others out.','Name something that has been used as money.','Name something invented before electricity.','Name a job that existed 1,000 years ago.','Name something an empire might leave behind.','Name something used to record history.','Name a reason people have started a war.','Name something once reserved for royalty.'
+  'Name a famous battle.','Name something humans built to keep others out.','Name something that has been used as money.','Name something invented before electricity.','Name a job that existed 1,000 years ago.','Name something an empire might leave behind.','Name something used to record history.','Name a reason people have started a war.','Name something once reserved for royalty.'
  ],
  science:[
   'Name something living that does not have a brain.','Name something that produces light without electricity.','Name something that can exist as a solid and a liquid.','Name something measured with a scale.','Name something that changes when heated.','Name something invisible that can move objects.','Name something in the human body that can regenerate.','Name something that travels faster than sound.'
@@ -81,7 +81,7 @@ const BROAD_PROMPTS={
   'Name a word that can mean two unrelated things.','Name a word people often pronounce differently.','Name a word that contains another number word.','Name a word that sounds like a letter.','Name a word whose meaning changed over time.','Name something that is called by different names in different regions.','Name a word borrowed from another language.','Name a word that can be a question and an answer.'
  ],
  technology:[
-  'Name a man-made thing that has legs.','Name something electronic with no screen.','Name technology that works better in cold weather.','Name something designed to fail safely.','Name a device that can work without being plugged in.','Name something invented to replace paper.','Name technology people commonly wear.','Name a machine that imitates an animal.'
+  'Name something electronic with no screen.','Name technology that works better in cold weather.','Name something designed to fail safely.','Name a device that can work without being plugged in.','Name something invented to replace paper.','Name technology people commonly wear.','Name a machine that imitates an animal.'
  ],
  arts:[
   'Name something artists deliberately leave unfinished.','Name an art form that uses no color.','Name something that can be both art and a tool.','Name a material artists use that comes from an animal.','Name an artwork made to disappear.','Name something in art that creates an illusion of depth.','Name an instrument played without touching it.','Name a form of art performed only once.'
@@ -91,10 +91,91 @@ const BROAD_PROMPTS={
  ]
 };
 const BROAD_EXAMPLES={
- 'Name a man-made thing that has legs.':['Chair','Table','Tripod','Crane','Piano','Robot','Bridge','Ladder'],
  'Name something found both indoors and outdoors.':['Plant','Bench','Light','Camera','Clock','Fountain','Statue','Trash can'],
  'Name something that gets smaller when used.':['Candle','Soap','Pencil','Eraser','Chalk','Battery','Tire','Crayon'],
  'Name something with teeth that cannot bite.':['Comb','Gear','Saw','Zipper','Rake','Key','Sprocket','Fork'],
  'Name an animal that carries its home.':['Snail','Turtle','Hermit crab','Caddisfly larva','Nautilus','Tortoise'],
  'Name something edible with a shell.':['Egg','Peanut','Pistachio','Crab','Lobster','Clam','Walnut','Coconut']
 };
+
+// Procedural concepts pair broad relationships with seed answers. Wording varies, meaning stays stable.
+const PROCEDURAL_CONCEPTS={
+ everyday:[
+  {idea:'something that becomes shorter through normal use',answers:['Pencil','Candle','Soap','Chalk','Crayon','Eraser']},
+  {idea:'something that has teeth but cannot eat',answers:['Comb','Saw','Gear','Zipper','Rake','Key']},
+  {idea:'something people keep even after it stops working',answers:['Watch','Phone','Clock','Camera','Toy','Radio']},
+  {idea:'something that can be opened without using your hands',answers:['Automatic door','Umbrella','Parachute','Flower','Drawbridge']}
+ ],
+ technology:[
+  {idea:'a device that works without having a screen',answers:['Router','Thermostat','Smoke detector','Speaker','Keyboard','Drone']},
+  {idea:'a machine inspired by an animal',answers:['Airplane','Submarine','Robot dog','Mechanical spider','Drone','Excavator']},
+  {idea:'technology people wear on their body',answers:['Smartwatch','Hearing aid','Pacemaker','Fitness tracker','Headphones','Augmented reality glasses']},
+  {idea:'something engineered to fail safely',answers:['Fuse','Circuit breaker','Shear pin','Crumple zone','Pressure relief valve']}
+ ],
+ nature:[
+  {idea:'a living thing that can produce its own light',answers:['Firefly','Anglerfish','Dinoflagellate','Glowworm','Bioluminescent fungus']},
+  {idea:'an animal that carries its shelter',answers:['Snail','Turtle','Hermit crab','Caddisfly larva','Nautilus']},
+  {idea:'a natural thing that forms in visible layers',answers:['Sedimentary rock','Tree trunk','Glacier','Soil','Pearl','Onion']},
+  {idea:'a living thing that can survive being frozen',answers:['Wood frog','Tardigrade','Woolly bear caterpillar','Bacteria','Nematode']}
+ ],
+ science:[
+  {idea:'something invisible that can move an object',answers:['Wind','Magnetic field','Gravity','Static electricity','Sound wave']},
+  {idea:'something that exists naturally as both a solid and a liquid',answers:['Water','Mercury','Lava','Wax','Gallium']},
+  {idea:'part of the human body that can regenerate',answers:['Liver','Skin','Bone','Blood','Fingernail']},
+  {idea:'something that changes size when its temperature changes',answers:['Balloon','Railroad track','Bridge','Thermometer fluid','Metal lid']}
+ ],
+ geography:[
+  {idea:'a place where two bodies of water meet',answers:['Confluence','Estuary','Strait','Delta','Sound','Channel']},
+  {idea:'a place people regularly visit because of its elevation',answers:['Mountain','Observation deck','Ski resort','Hill','Tower','Plateau']},
+  {idea:'something that can mark a political boundary',answers:['River','Fence','Wall','Mountain range','Monument','Survey marker']},
+  {idea:'a place whose common name includes a direction',answers:['South Africa','North Korea','West Virginia','East Timor','South Island']}
+ ],
+ history:[
+  {idea:'a famous battle',answers:['Battle of Waterloo','Battle of Hastings','Battle of Gettysburg','Battle of Thermopylae','Battle of Stalingrad','Battle of Agincourt']},
+  {idea:'something once used as currency',answers:['Salt','Cowrie shell','Tea brick','Cocoa bean','Beaver pelt','Rai stone']},
+  {idea:'a job that existed more than a thousand years ago',answers:['Blacksmith','Farmer','Scribe','Soldier','Merchant','Potter']},
+  {idea:'something built to keep attackers out',answers:['Castle','Wall','Moat','Fort','Palisade','Bunker']}
+ ],
+ sports:[
+  {idea:'a sport in which moving backward can be useful',answers:['Rowing','Fencing','Boxing','Basketball','Hockey','Tug of war']},
+  {idea:'something that can end a sporting event early',answers:['Knockout','Mercy rule','Disqualification','Rain','Injury','Forfeit']},
+  {idea:'a sport where competitors leave the ground',answers:['Ski jumping','Gymnastics','Pole vault','Diving','Trampolining','Figure skating']},
+  {idea:'something a referee or official might carry',answers:['Whistle','Flag','Stopwatch','Card','Coin','Measuring tape']}
+ ],
+ food:[
+  {idea:'a food commonly served both hot and cold',answers:['Soup','Pizza','Pasta','Chicken','Sandwich','Tofu']},
+  {idea:'something edible protected by a hard shell',answers:['Egg','Walnut','Pistachio','Clam','Crab','Coconut']},
+  {idea:'a food whose name comes from a place',answers:['Cheddar','Champagne','Parma ham','Dijon mustard','Buffalo wings','Gouda']},
+  {idea:'a food that can be either sweet or savory',answers:['Pie','Crepe','Oatmeal','Popcorn','Pancake','Dumpling']}
+ ],
+ culture:[
+  {idea:'something people use to represent good luck',answers:['Horseshoe','Four-leaf clover','Rabbit foot','Red envelope','Maneki-neko','Evil eye']},
+  {idea:'a tradition involving fire or flame',answers:['Olympic torch','Bonfire Night','Diwali lamps','Hanukkah candles','Yule log','Lunar New Year fireworks']},
+  {idea:'something worn mainly for a ceremony',answers:['Graduation cap','Wedding veil','Crown','Kimono','Academic gown','Headdress']},
+  {idea:'something passed down through generations',answers:['Recipe','Surname','Jewelry','Story','Tradition','Family Bible']}
+ ],
+ entertainment:[
+  {idea:'a fictional character known for wearing a mask',answers:['Batman','Spider-Man','Darth Vader','Zorro','The Phantom','Ghostface']},
+  {idea:'a story with a nonhuman main character',answers:['The Lion King','Charlotte’s Web','Finding Nemo','Winnie-the-Pooh','Watership Down']},
+  {idea:'something intentionally hidden in a video game',answers:['Easter egg','Secret level','Hidden item','Bonus room','Cheat code','Collectible']},
+  {idea:'a movie where weather drives the plot',answers:['Twister','The Day After Tomorrow','Frozen','The Perfect Storm','Sharknado']}
+ ],
+ language:[
+  {idea:'a word that can mean two unrelated things',answers:['Bat','Bank','Bark','Crane','Date','Spring']},
+  {idea:'a word people commonly pronounce in different ways',answers:['Either','Caramel','Data','Route','Tomato','Schedule']},
+  {idea:'something called by different names in different regions',answers:['Soda','Submarine sandwich','Sneakers','Shopping cart','Firefly','Roundabout']},
+  {idea:'a word borrowed into English from another language',answers:['Karaoke','Ballet','Safari','Kindergarten','Algebra','Robot']}
+ ],
+ arts:[
+  {idea:'an art form that can be made without color',answers:['Charcoal drawing','Sculpture','Black-and-white photography','Line art','Etching','Silhouette']},
+  {idea:'an instrument played without direct physical contact',answers:['Theremin','Hydraulophone','Laser harp','Singing Tesla coil']},
+  {idea:'art designed to disappear or change over time',answers:['Ice sculpture','Sand mandala','Performance art','Land art','Food art','Chalk drawing']},
+  {idea:'something artists use to create an illusion of depth',answers:['Perspective','Shading','Overlap','Scale','Vanishing point','Atmospheric perspective']}
+ ]
+};
+const PROCEDURAL_FRAMES=[
+ idea=>`Name ${/^(a|an|something|part)/i.test(idea)?idea:'something that is '+idea}.`,
+ idea=>`Think of ${/^(a|an|something|part)/i.test(idea)?idea:'something that is '+idea}.`,
+ idea=>`Give an example of ${idea}.`
+];
+function proceduralPrompt(category,rng=Math.random){const list=PROCEDURAL_CONCEPTS[category],concept=list[Math.floor(rng()*list.length)],frame=PROCEDURAL_FRAMES[Math.floor(rng()*PROCEDURAL_FRAMES.length)];return{text:frame(concept.idea).replace(/\s+/g,' '),answers:[...concept.answers],concept:concept.idea};}
