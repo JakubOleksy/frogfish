@@ -104,11 +104,11 @@ const PROCEDURAL_CONCEPTS={
   {idea:'something that becomes shorter through normal use',answers:['Pencil','Candle','Soap','Chalk','Crayon','Eraser']},
   {idea:'something that has teeth but cannot eat',answers:['Comb','Saw','Gear','Zipper','Rake','Key']},
   {idea:'something that can still store information after its battery dies',answers:['Phone','Laptop','Camera','USB drive','E-reader','Digital watch']},
-  {idea:'something that can be opened without using your hands',answers:['Automatic door','Umbrella','Parachute','Flower','Drawbridge']}
+  {idea:'something that can be opened without using your hands',answers:['Automatic door','Motion-sensor trash can','Foot-pedal bin','Parachute','Flower','Drawbridge']}
  ],
  technology:[
   {idea:'a device that works without having a screen',answers:['Router','Thermostat','Smoke detector','Speaker','Keyboard','Drone']},
-  {idea:'a machine inspired by an animal',answers:['Airplane','Submarine','Robot dog','Mechanical spider','Drone','Excavator']},
+  {idea:'a machine inspired by an animal',answers:['Airplane','Submarine','Robot dog','Mechanical spider','Robotic fish','Flapping-wing drone']},
   {idea:'technology people wear on their body',answers:['Smartwatch','Hearing aid','Pacemaker','Fitness tracker','Headphones','Augmented reality glasses']},
   {idea:'something engineered to fail safely',answers:['Fuse','Circuit breaker','Shear pin','Crumple zone','Pressure relief valve']}
  ],
@@ -126,7 +126,7 @@ const PROCEDURAL_CONCEPTS={
  ],
  geography:[
   {idea:'a place where two bodies of water meet',answers:['Confluence','Estuary','Strait','Delta','Sound','Channel']},
-  {idea:'an inhabited place located more than 3,000 meters above sea level',answers:['La Paz','El Alto','Lhasa','Quito','Cusco','Potosi']},
+  {idea:'an inhabited place located more than 3,000 meters above sea level',answers:['La Paz','El Alto','Lhasa','Leh','Cusco','Potosi']},
   {idea:'something that can mark a political boundary',answers:['River','Fence','Wall','Mountain range','Monument','Survey marker']},
   {idea:'a place whose common name includes a direction',answers:['South Africa','North Korea','West Virginia','East Timor','South Island']}
  ],
@@ -137,7 +137,7 @@ const PROCEDURAL_CONCEPTS={
   {idea:'something built to keep attackers out',answers:['Castle','Wall','Moat','Fort','Palisade','Bunker']}
  ],
  sports:[
-  {idea:'a sport where competitors normally face away from the direction they travel',answers:['Rowing','Backstroke','Skeleton','Luge','Coxed rowing','Backward running']},
+  {idea:'a sport where competitors propel a boat while facing backward',answers:['Rowing','Sculling','Sweep rowing','Coastal rowing','Ocean rowing','Gig racing']},
   {idea:'something that can end a sporting event early',answers:['Knockout','Mercy rule','Disqualification','Rain','Injury','Forfeit']},
   {idea:'a sport where competitors leave the ground',answers:['Ski jumping','Gymnastics','Pole vault','Diving','Trampolining','Figure skating']},
   {idea:'something a referee or official might carry',answers:['Whistle','Flag','Stopwatch','Card','Coin','Measuring tape']}
@@ -151,7 +151,7 @@ const PROCEDURAL_CONCEPTS={
  culture:[
   {idea:'something people use to represent good luck',answers:['Horseshoe','Four-leaf clover','Rabbit foot','Red envelope','Maneki-neko','Evil eye']},
   {idea:'a tradition involving fire or flame',answers:['Olympic torch','Bonfire Night','Diwali lamps','Hanukkah candles','Yule log','Lunar New Year fireworks']},
-  {idea:'something worn mainly for a ceremony',answers:['Graduation cap','Wedding veil','Crown','Kimono','Academic gown','Headdress']},
+  {idea:'something worn mainly for a ceremony',answers:['Graduation cap','Wedding veil','Coronation robe','Academic gown','Ceremonial sash','Liturgical vestment']},
   {idea:'something passed down through generations',answers:['Recipe','Surname','Jewelry','Story','Tradition','Family Bible']}
  ],
  entertainment:[
@@ -168,7 +168,7 @@ const PROCEDURAL_CONCEPTS={
  ],
  arts:[
   {idea:'an art form that can be made without color',answers:['Charcoal drawing','Sculpture','Black-and-white photography','Line art','Etching','Silhouette']},
-  {idea:'an instrument played without direct physical contact',answers:['Theremin','Hydraulophone','Laser harp','Singing Tesla coil']},
+  {idea:'an instrument that can be played without touching it',answers:['Theremin','Laser harp','Singing Tesla coil','Motion-controlled synthesizer','Ultrasonic gesture instrument']},
   {idea:'art designed to disappear or change over time',answers:['Ice sculpture','Sand mandala','Performance art','Land art','Food art','Chalk drawing']},
   {idea:'something artists use to create an illusion of depth',answers:['Perspective','Shading','Overlap','Scale','Vanishing point','Atmospheric perspective']}
  ]
@@ -188,7 +188,7 @@ const EXTRA_PROCEDURAL_CONCEPTS={
  ],
  science:[
   {idea:'something that gets quieter the farther away it is',answers:['Voice','Thunder','Radio','Bell','Engine','Explosion']},
-  {idea:'something that can be liquid without being wet',answers:['Mercury','Lava','Oil','Liquid nitrogen','Molten glass']}
+  {idea:'a substance other than water that is liquid at room temperature',answers:['Mercury','Bromine','Ethanol','Glycerol','Cooking oil','Acetone']}
  ],
  geography:[
   {idea:'a place where the sun does not set for part of the year',answers:['Norway','Alaska','Iceland','Svalbard','Antarctica','Finland']},
@@ -200,7 +200,7 @@ const EXTRA_PROCEDURAL_CONCEPTS={
  ],
  sports:[
   {idea:'a sport where falling can earn points',answers:['Diving','Gymnastics','Figure skating','Snowboarding','Skateboarding']},
-  {idea:'sports equipment that is intentionally damaged during play',answers:['Boxing glove','Hockey stick','Baseball','Tennis ball','Racing tire']}
+  {idea:'sports equipment routinely replaced during a competition',answers:['Racing tire','Tennis ball','Baseball','Shuttlecock','Hockey stick','Golf ball']}
  ],
  food:[
   {idea:'a food prepared by intentionally charring its surface',answers:['Creme brulee','Charred corn','Blackened fish','Burnt ends','Toast','Basque cheesecake']},
@@ -219,7 +219,7 @@ const EXTRA_PROCEDURAL_CONCEPTS={
   {idea:'a word whose meaning changed because of technology',answers:['Cloud','Stream','Tablet','Mouse','Viral','Post']}
  ],
  arts:[
-  {idea:'art that requires the audience to move',answers:['Installation','Sculpture garden','Maze','Interactive art','Architecture','Street art']},
+  {idea:'an art form commonly installed permanently outdoors',answers:['Public sculpture','Mural','Monument','Land art','Mosaic','Relief sculpture']},
   {idea:'an industrial material also used to create art',answers:['Concrete','Steel','Neon tubing','Resin','Wire','Sheet metal']}
  ]
 };
