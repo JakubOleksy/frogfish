@@ -50,3 +50,51 @@ const TOKENS = {
  instrument:['string','brass','woodwind','percussion']
 };
 function fillPrompt(template, rng=Math.random){return template.replace(/\{(\w+)\}/g,(_,k)=>{const a=TOKENS[k]||[k];return a[Math.floor(rng()*a.length)]});}
+
+// Broad Frogfish prompts: open enough for many valid answers, tagged by training topic.
+const BROAD_PROMPTS={
+ geography:[
+  'Name something associated with a border.','Name a place where two kinds of water meet.','Name something people use to navigate.','Name a place that can be above the clouds.','Name something found on both a map and in real life.','Name a place people leave because of weather.','Name something that can divide two countries.','Name a place whose name includes a direction.'
+ ],
+ history:[
+  'Name something humans built to keep others out.','Name something that has been used as money.','Name something invented before electricity.','Name a job that existed 1,000 years ago.','Name something an empire might leave behind.','Name something used to record history.','Name a reason people have started a war.','Name something once reserved for royalty.'
+ ],
+ science:[
+  'Name something living that does not have a brain.','Name something that produces light without electricity.','Name something that can exist as a solid and a liquid.','Name something measured with a scale.','Name something that changes when heated.','Name something invisible that can move objects.','Name something in the human body that can regenerate.','Name something that travels faster than sound.'
+ ],
+ sports:[
+  'Name a sport where players wear gloves.','Name something an athlete tries to avoid.','Name a sport that can be played one-on-one.','Name something used to mark a boundary in sports.','Name a sport where going backward can help.','Name something a referee might carry.','Name a sport where competitors leave the ground.','Name something that can end a game early.'
+ ],
+ nature:[
+  'Name an animal that carries its home.','Name something in nature that changes color.','Name something living that can survive being frozen.','Name an animal that uses a tool.','Name something natural that forms in layers.','Name an animal that can move sideways.','Name something that grows without soil.','Name a living thing that can glow.'
+ ],
+ culture:[
+  'Name something people wear only for special occasions.','Name something used in a celebration.','Name something that can represent good luck.','Name something people traditionally pass down.','Name something used to tell a story without words.','Name something considered rude in one culture but normal in another.','Name something people decorate for a holiday.','Name a tradition involving fire.'
+ ],
+ entertainment:[
+  'Name a fictional character who wears a mask.','Name something that can spoil a movie.','Name a story with an animal protagonist.','Name something audiences throw or give performers.','Name a character known by a title instead of a name.','Name a movie where weather is important.','Name something commonly hidden in a video game.','Name a song title that is also a place.'
+ ],
+ food:[
+  'Name a food that is served both hot and cold.','Name something edible with a shell.','Name a food that gets better with age.','Name something people eat that is technically a seed.','Name a food named after a place.','Name something that can be sweet or savory.','Name a food usually eaten with your hands.','Name something fermented that is not a drink.'
+ ],
+ language:[
+  'Name a word that can mean two unrelated things.','Name a word people often pronounce differently.','Name a word that contains another number word.','Name a word that sounds like a letter.','Name a word whose meaning changed over time.','Name something that is called by different names in different regions.','Name a word borrowed from another language.','Name a word that can be a question and an answer.'
+ ],
+ technology:[
+  'Name a man-made thing that has legs.','Name something electronic with no screen.','Name technology that works better in cold weather.','Name something designed to fail safely.','Name a device that can work without being plugged in.','Name something invented to replace paper.','Name technology people commonly wear.','Name a machine that imitates an animal.'
+ ],
+ arts:[
+  'Name something artists deliberately leave unfinished.','Name an art form that uses no color.','Name something that can be both art and a tool.','Name a material artists use that comes from an animal.','Name an artwork made to disappear.','Name something in art that creates an illusion of depth.','Name an instrument played without touching it.','Name a form of art performed only once.'
+ ],
+ everyday:[
+  'Name something found both indoors and outdoors.','Name something that gets smaller when used.','Name something people carry but rarely use.','Name something with teeth that cannot bite.','Name something that is opened but not closed.','Name something that can be full and empty at the same time.','Name something people replace before it breaks.','Name something designed to make noise.'
+ ]
+};
+const BROAD_EXAMPLES={
+ 'Name a man-made thing that has legs.':['Chair','Table','Tripod','Crane','Piano','Robot','Bridge','Ladder'],
+ 'Name something found both indoors and outdoors.':['Plant','Bench','Light','Camera','Clock','Fountain','Statue','Trash can'],
+ 'Name something that gets smaller when used.':['Candle','Soap','Pencil','Eraser','Chalk','Battery','Tire','Crayon'],
+ 'Name something with teeth that cannot bite.':['Comb','Gear','Saw','Zipper','Rake','Key','Sprocket','Fork'],
+ 'Name an animal that carries its home.':['Snail','Turtle','Hermit crab','Caddisfly larva','Nautilus','Tortoise'],
+ 'Name something edible with a shell.':['Egg','Peanut','Pistachio','Crab','Lobster','Clam','Walnut','Coconut']
+};
