@@ -161,3 +161,6 @@ body.in-dive{background:#020a15}.in-dive #app{max-width:520px}.in-dive #app>head
 #game .dive-frogfish{top:378px}
 @keyframes perchedFrames{0%,27%{background-position:0 0}28%,40%{background-position:-132px 0}41%,68%{background-position:0 0}69%,82%{background-position:-396px 0}83%,100%{background-position:0 0}}
 @media(max-height:700px){#game .dive-frogfish{top:332px}}
+/* v18 glitch-free perched sprite: exact frame snapping, no subpixel scaling */
+#game .dive-frogfish{transform:none!important;scale:1!important;filter:saturate(1.05) contrast(1.03);animation:perchedFramesClean 4.8s step-end infinite!important;will-change:background-position}
+@keyframes perchedFramesClean{0%,27%{background-position:0 0}28%,40%{background-position:-132px 0}41%,68%{background-position:0 0}69%,82%{background-position:-396px 0}83%,100%{background-position:0 0}}
