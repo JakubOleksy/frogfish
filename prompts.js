@@ -173,9 +173,61 @@ const PROCEDURAL_CONCEPTS={
   {idea:'something artists use to create an illusion of depth',answers:['Perspective','Shading','Overlap','Scale','Vanishing point','Atmospheric perspective']}
  ]
 };
+const EXTRA_PROCEDURAL_CONCEPTS={
+ everyday:[
+  {idea:'something useful only after it breaks',answers:['Glow stick','Egg','Emergency glass','Piggy bank','Seal','Pinata']},
+  {idea:'something people check even when they know nothing changed',answers:['Phone','Clock','Mailbox','Fridge','Weather app','Mirror']}
+ ],
+ technology:[
+  {idea:'technology that can recognize you',answers:['Face ID','Fingerprint scanner','Voice assistant','Security camera','Smart lock']},
+  {idea:'a machine that works better in the dark',answers:['Night-vision camera','Telescope','Projector','Infrared sensor','Photocopier']}
+ ],
+ nature:[
+  {idea:'an animal that looks invented',answers:['Platypus','Aye-aye','Leafy seadragon','Saiga','Blobfish','Shoebill']},
+  {idea:'a living thing that can clone itself',answers:['Bacteria','Hydra','Aspen','Starfish','Aphid','Planarian']}
+ ],
+ science:[
+  {idea:'something that gets quieter the farther away it is',answers:['Voice','Thunder','Radio','Bell','Engine','Explosion']},
+  {idea:'something that can be liquid without being wet',answers:['Mercury','Lava','Oil','Liquid nitrogen','Molten glass']}
+ ],
+ geography:[
+  {idea:'a place where the sun does not set for part of the year',answers:['Norway','Alaska','Iceland','Svalbard','Antarctica','Finland']},
+  {idea:'a country whose shape resembles an object',answers:['Italy','Chile','Japan','Croatia','Cuba','Vietnam']}
+ ],
+ history:[
+  {idea:'an invention older than most people guess',answers:['Battery','Vending machine','Flamethrower','Alarm clock','Concrete','Central heating']},
+  {idea:'something ancient people did for entertainment',answers:['Theater','Board games','Chariot racing','Wrestling','Storytelling','Dice']}
+ ],
+ sports:[
+  {idea:'a sport where falling can earn points',answers:['Diving','Gymnastics','Figure skating','Snowboarding','Skateboarding']},
+  {idea:'sports equipment that is intentionally damaged during play',answers:['Boxing glove','Hockey stick','Baseball','Tennis ball','Racing tire']}
+ ],
+ food:[
+  {idea:'a food that is supposed to look burnt',answers:['Creme brulee','Charred corn','Blackened fish','Burnt ends','Toast','Basque cheesecake']},
+  {idea:'a food people eat before it is fully grown',answers:['Baby corn','Bean sprout','Microgreens','Veal','Green papaya','Edamame']}
+ ],
+ culture:[
+  {idea:'something people do to scare away bad luck',answers:['Knock on wood','Throw salt','Wear a charm','Burn sage','Make noise','Spit']},
+  {idea:'an object that can symbolize both celebration and danger',answers:['Firework','Flame','Bell','Flag','Mask','Drum']}
+ ],
+ entertainment:[
+  {idea:'a fictional object more famous than its owner',answers:['Lightsaber','DeLorean','One Ring','Batmobile','Excalibur','Mjolnir']},
+  {idea:'a villain with a reasonable point',answers:['Magneto','Thanos','Killmonger','Poison Ivy','Ozymandias','Mr Freeze']}
+ ],
+ language:[
+  {idea:'a word that sounds like what it describes',answers:['Buzz','Hiss','Pop','Sizzle','Crunch','Murmur']},
+  {idea:'a word whose meaning changed because of technology',answers:['Cloud','Stream','Tablet','Mouse','Viral','Post']}
+ ],
+ arts:[
+  {idea:'art that requires the audience to move',answers:['Installation','Sculpture garden','Maze','Interactive art','Architecture','Street art']},
+  {idea:'a material used for art that was never designed for art',answers:['Trash','Food','Light','Smoke','Concrete','Code']}
+ ]
+};
+for(const category of Object.keys(EXTRA_PROCEDURAL_CONCEPTS))PROCEDURAL_CONCEPTS[category].push(...EXTRA_PROCEDURAL_CONCEPTS[category]);
+function conceptQuestion(idea){return`Name ${idea}.`}
 const PROCEDURAL_FRAMES=[
- idea=>`Name ${/^(a|an|something|part)/i.test(idea)?idea:'something that is '+idea}.`,
- idea=>`Think of ${/^(a|an|something|part)/i.test(idea)?idea:'something that is '+idea}.`,
- idea=>`Give an example of ${idea}.`
+ idea=>conceptQuestion(idea),
+ idea=>`Think of ${idea}.`,
+ idea=>`Dig deep: name ${idea}.`
 ];
 function proceduralPrompt(category,rng=Math.random){const list=PROCEDURAL_CONCEPTS[category],concept=list[Math.floor(rng()*list.length)],frame=PROCEDURAL_FRAMES[Math.floor(rng()*PROCEDURAL_FRAMES.length)];return{text:frame(concept.idea).replace(/\s+/g,' '),answers:[...concept.answers],concept:concept.idea};}

@@ -20,3 +20,6 @@ const screenPrompt='Think of a device that works without having a screen.';
 const controllerFit=R.promptPlausibility('controler',screenPrompt);if(!controllerFit.accepted||controllerFit.canonical!=='controller'||controllerFit.correction!=='controller'||controllerFit.confidence<.65)throw Error('controler prompt fit failed');
 const laserTimerFit=R.promptPlausibility('laser timer',screenPrompt);if(!laserTimerFit.accepted||laserTimerFit.canonical!=='laser timer'||laserTimerFit.confidence<.65)throw Error('laser timer prompt fit failed');
 for(const bad of ['laser banana','smartphone','blue thought'])if(R.promptPlausibility(bad,screenPrompt).accepted)throw Error(`invalid screenless device accepted: ${bad}`);
+const failSafePrompt='Name something engineered to fail safely.';
+for(const [answer,canonical] of [['ski binding','ski binding'],['ski bindings','ski binding'],['skibinding','ski binding'],['fuse','fuse'],['crumple zone','crumple zone'],['rupture disc','rupture disc']]){const fit=R.promptPlausibility(answer,failSafePrompt);if(!fit.accepted||fit.canonical!==canonical||fit.confidence<.8)throw Error(`fail-safe relation failed: ${answer}`)}
+for(const bad of ['ski pole','helmet','banana','brick'])if(R.promptPlausibility(bad,failSafePrompt).accepted)throw Error(`invalid fail-safe answer accepted: ${bad}`);
