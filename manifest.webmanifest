@@ -1,0 +1,24 @@
+{
+  "name": "Deep Dive \u2014 Krillion Practice",
+  "short_name": "Deep Dive",
+  "description": "Unlimited adaptive open-answer trivia practice.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#06131d",
+  "theme_color": "#071722",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
