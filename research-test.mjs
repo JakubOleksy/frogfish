@@ -9,3 +9,4 @@ console.log('research tests passed',{confidence:hit.confidence,oneIn:hit.rarity.
 if(R.spelling('Chlie','Chile').corrected!==true)throw Error('close typo not corrected');
 if(R.spelling('Banana','Chile').corrected!==false)throw Error('distant guess corrected');
 if(R.typeMatch('Name a country in South America',{extract:'A banana is an edible fruit.'})!==false)throw Error('semantic fishing accepted');
+if(R.rankFor(5).name!=='Plankton'||R.rankFor(20).name!=='Too Clever'||R.rankFor(200).name!=='Schooler'||R.rankFor(1000).name!=='Rare'||R.rankFor(50000).name!=='Deep Cut'||R.rankFor(1000000).name!=='One in a Krillion')throw Error('rank thresholds');
