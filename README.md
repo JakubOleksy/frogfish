@@ -1,5 +1,5 @@
-# Deep Dive
+# Frogfish
 
-An installable, offline-capable adaptive open-answer trivia trainer.
+An installable, offline-capable adaptive Krillion trainer for unlimited personalized practice.
 
-Progress and settings are stored only in the browser's local storage.
+Frogfish uses public knowledge search and pageview signals to provide practice rarity estimates. It is not affiliated with Krillion, and estimates are not official Krillion scores. Progress and settings remain in browser local storage.
