@@ -1,4 +1,4 @@
-const CACHE='frogfish-v40';
+const CACHE='frogfish-v41';
 const ASSETS=['./','./index.html','./styles.css','./engine.js','./prompts.js','./research.js','./app.js','./manifest.webmanifest','./icon.svg','./frogfish-sprite.png','./icon-512.png','./apple-touch-icon.png'];
 const APP_FILES=new Set(['','/','/index.html','/styles.css','/engine.js','/prompts.js','/research.js','/app.js','/manifest.webmanifest']);
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));

@@ -16,3 +16,7 @@ const prepared={pool:[{title:'Pencil'},{title:'Candle'},{title:'Soap'},{title:'C
 const basic=R.calibratedRank({confidence:.95,rarity:{views:100}},prepared,{title:'Pencil'});if(basic.rank.id!=='plankton'||basic.depth!==100)throw Error('basic answer overranked');
 const seededRare=R.calibratedRank({confidence:.95,rarity:{views:300}},prepared,{title:'Rare Wax Tablet'});if(seededRare.rank.id!=='deepcut'||seededRare.depth!==850)throw Error('late rare answer misranked');
 const extreme=R.calibratedRank({confidence:.9,rarity:{views:50}},{pool:[]},null);if(extreme.rank.id!=='krillion'||extreme.depth!==1000)throw Error('extreme answer misranked');
+const screenPrompt='Think of a device that works without having a screen.';
+const controllerFit=R.promptPlausibility('controler',screenPrompt);if(!controllerFit.accepted||controllerFit.canonical!=='controller'||controllerFit.correction!=='controller'||controllerFit.confidence<.65)throw Error('controler prompt fit failed');
+const laserTimerFit=R.promptPlausibility('laser timer',screenPrompt);if(!laserTimerFit.accepted||laserTimerFit.canonical!=='laser timer'||laserTimerFit.confidence<.65)throw Error('laser timer prompt fit failed');
+for(const bad of ['laser banana','smartphone','blue thought'])if(R.promptPlausibility(bad,screenPrompt).accepted)throw Error(`invalid screenless device accepted: ${bad}`);
