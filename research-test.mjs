@@ -6,3 +6,6 @@ const mock=async()=>({ok:true,json:async()=>({query:{pages:{1:{...page,index:1}}
 const hit=await R.lookup('Chile','Name a country in South America','geography',mock);if(hit.status!=='likely'||!hit.url)throw Error('lookup');
 const offline=await R.lookup('Chile','Name a country','geography',async()=>{throw Error('offline')});if(offline.status!=='offline')throw Error('fallback');
 console.log('research tests passed',{confidence:hit.confidence,oneIn:hit.rarity.oneIn,depth:hit.rarity.depth});
+if(R.spelling('Chlie','Chile').corrected!==true)throw Error('close typo not corrected');
+if(R.spelling('Banana','Chile').corrected!==false)throw Error('distant guess corrected');
+if(R.typeMatch('Name a country in South America',{extract:'A banana is an edible fruit.'})!==false)throw Error('semantic fishing accepted');
